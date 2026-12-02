@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmployHub – Employee Management System | JavaScript CRUD Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">E</span>
+                <span>Employ<span class="logo-light">Hub</span></span>
+            </div>
+            <p class="menu-title">MENU</p>
+            <a href="#" class="menu-item active">▦ &nbsp; Employee Directory</a>
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="welcome">WELCOME BACK</p>
+                    <h1>Employee Directory</h1>
+                    <p class="subtitle">Manage your team members in one place.</p>
+                </div>
+                <button class="add-btn" onclick="openForm()">+ Add Employee</button>
+            </header>
+            <section class="content">
+                <div class="section-heading">
+                    <div>
+                        <h2>All Employees</h2>
+                        <p>Your company's employee records</p>
+                    </div>
+                    <span class="team-label">TEAM DIRECTORY</span>
+                </div>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>EMPLOYEE</th>
+                                <th>EMAIL ADDRESS</th>
+                                <th>PHONE NUMBER</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTable"></tbody>
+                    </table>
+                    <div id="emptyMessage">
+                        <div class="empty-icon">♙</div>
+                        <h3>No employees yet</h3>
+                        <p>Start building your team by adding your first employee.</p>
+                        <button class="add-btn" onclick="openForm()">+ Add First Employee</button>
+                    </div>
+                </div>
+            </section>
+            <footer>© 2026 EmployHub. Employee Management System.</footer>
+        </main>
+    </div>
+    <div class="modal" id="employeeModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <p class="modal-label">EMPLOYEE DETAILS</p>
+                    <h2 id="formTitle">Add New Employee</h2>
+                </div>
+                <button class="close-btn" onclick="closeForm()">×</button>
+            </div>
+            <form id="employeeForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter employee name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="Enter email address" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" onclick="closeForm()">Cancel</button>
+                    <button type="submit" class="save-btn">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
